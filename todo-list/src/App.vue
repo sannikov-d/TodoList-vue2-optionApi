@@ -1,25 +1,47 @@
+<script>
+import InputTask from "@/components/InputTask.vue";
+import TaskItem from "@/components/TaskItem.vue";
+
+export default {
+  data(){
+    return {
+      tasks: []
+    }
+  },
+  components:{
+    InputTask,
+    TaskItem,
+  },
+  methods:{
+    addTask(taskData){
+      const index = this.tasks.indexOf(taskData);
+      this.tasks.push({
+        id: index,
+        name: taskData.name,
+        description: "",
+        isCompleted: false
+      })
+    }
+  }
+}
+</script>
+
 <template>
   <div id="app">
     <div class="panel">
       <h3 class="panel__title">To-Do List</h3>
-      <div class="input-container">
-        <input class="input-container__input" type="text" placeholder="Add new task">
-        <button class="input-container__button" type="button">Add</button>
-      </div>
+      <InputTask @addTaskData="addTask"/>
       <div class="tabs">
         <div class="tabs__item tabs__item--active">All</div>
         <div class="tabs__item">Active</div>
         <div class="tabs__item">Completed</div>
       </div>
+      <div class="tasks-list">
+        <TaskItem v-for="task in tasks.slice().reverse()" :key="task.id" :task="task" />
+      </div>
     </div>
   </div>
 </template>
-
-<script>
-export default {
-
-}
-</script>
 
 <style>
 body{
@@ -41,8 +63,8 @@ body{
 .panel{
   display: flex;
   flex-direction: column;
-  min-width: 600px;
-  height: 400px;
+  width: 600px;
+  height: 600px;
   background-color: #ffffff;
   border-radius: 15px;
   padding: 35px 35px;
@@ -54,35 +76,6 @@ body{
   font-weight: bold;
   padding: 0;
   margin: 0;
-}
-
-.input-container{
-  margin-top: 15px;
-}
-
-.input-container__input{
-  background: #dddddd;
-  width: 500px;
-  border: none;
-  padding: 10px;
-  border-radius: 5px;
-  outline: none;
-}
-
-.input-container__button{
-  background: #4c70dc;
-  border: none;
-  padding: 10px 20px;
-  outline: none;
-  border-radius: 5px;
-  color: #eeeeee;
-  margin-left: 10px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.input-container__button:hover{
-  background: #6184e1;
 }
 
 .tabs{
@@ -106,5 +99,15 @@ body{
 .tabs__item--active{
   font-weight: bold;
   border-bottom: 3px solid #6184e1;
+}
+
+.tasks-list{
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+  overflow-y: scroll;
+  flex-grow: 1;
+  width: 100%;
+  box-sizing: border-box;
 }
 </style>
