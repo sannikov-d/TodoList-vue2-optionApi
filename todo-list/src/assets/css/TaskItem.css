@@ -1,0 +1,62 @@
+﻿.tasks-list__item{
+    position: relative;
+    background: #dbdbdb;
+    border-radius: 5px;
+    padding: 15px 15px;
+    margin: 2px 0;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: default;
+}
+
+.tasks-list__item--done{
+    background: #61e18e;
+}
+
+.item__header{
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    color: #6184e1;
+    width: 100%;
+}
+
+.item__description{
+    margin: 0;
+    padding: 0;
+    color: #676767;
+    font-size: 14px;
+    line-height: 21px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.item__description--edit{
+    display: none;
+}
+
+.item__input{
+    margin: 0;
+    padding: 0;
+    color: #676767;
+    font-size: 14px;
+    width: 100%;
+    background: #c1c1c1;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.item__done-btn{
+    position: absolute;
+    top: 0;
+    right: 0;
+    outline: none;
+    border: none;
+    width: 30px;
+    height: 30px;
+    background: #61e18e;
+    color: #eeeeee;
+    border-radius: 0 5px 0 5px;
+    cursor: pointer;
+}
