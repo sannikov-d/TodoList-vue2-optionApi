@@ -23,7 +23,7 @@ export default {
 
 <template>
   <div class="input-container">
-    <input v-model="taskName" class="input-container__input" type="text" placeholder="Add new task">
+    <input v-model="taskName" @keydown.enter="addTaskData" class="input-container__input" type="text" placeholder="Add new task">
     <button @click="addTaskData" class="input-container__button" type="button">Add</button>
   </div>
 </template>
